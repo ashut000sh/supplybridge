@@ -1,0 +1,15 @@
+# Local PostgreSQL for SupplyBridge: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: supplybridge
+      POSTGRES_PASSWORD: supplybridge
+      POSTGRES_DB: supplybridge
+    ports:
+      - "5432:5432"
+    volumes:
+      - supplybridge-data:/var/lib/postgresql/data
+volumes:
+  supplybridge-data:
