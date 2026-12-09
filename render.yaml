@@ -3,6 +3,7 @@ services:
   - type: web
     name: supplybridge
     runtime: node
+    plan: free
     buildCommand: npm --prefix server install && npm run build
     # Migrations are idempotent; the seed only runs on an empty database.
     startCommand: npm --prefix server run db:migrate && npm --prefix server run db:seed && npm start
